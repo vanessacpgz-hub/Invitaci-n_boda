@@ -32,7 +32,6 @@
   </script>
 
   <style>
-    /* Animación de entrada al hacer scroll */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -46,19 +45,15 @@
 </head>
 <body class="bg-cream text-charcoal font-sans antialiased selection:bg-olive selection:text-white">
 
-  <!-- Botón flotante de música (discreto) -->
+  <!-- Botón flotante de música con indicador de estado -->
   <button id="music-btn" onclick="toggleMusic()" aria-label="Música ambiental"
-          class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-charcoal/85 text-cream backdrop-blur-md shadow-lg flex items-center justify-center text-sm hover:bg-olive transition">
-    ♫
+          class="fixed bottom-5 right-5 z-40 px-4 h-11 rounded-full bg-charcoal/90 text-cream backdrop-blur-md shadow-lg flex items-center gap-2 text-xs tracking-wider hover:bg-olive transition">
+    <span id="music-icon">♫</span>
+    <span id="music-label">Música</span>
   </button>
-
-  <audio id="bg-music" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_d0c6ff1bdd.mp3?filename=piano-moment-9835.mp3" type="audio/mpeg">
-  </audio>
 
   <!-- 1. PORTADA FIJA CON EFECTO DE ATENUACIÓN AL BAJAR -->
   <section id="hero-wrapper" class="relative h-[100vh] w-full overflow-hidden">
-    <!-- Imagen de fondo fija que se atenúa y escala con el scroll -->
     <div id="hero-bg" class="fixed inset-0 w-full h-[100vh] z-0 pointer-events-none will-change-transform">
       <img 
         id="hero-img"
@@ -66,11 +61,9 @@
         alt="Sofía y Mateo" 
         class="w-full h-full object-cover object-center transition-transform duration-75"
       />
-      <!-- Capa de oscurecimiento dinámico -->
       <div id="hero-overlay" class="absolute inset-0 bg-black/30"></div>
     </div>
 
-    <!-- Contenido centrado sobre la foto -->
     <div id="hero-content" class="relative z-10 h-full flex flex-col justify-between items-center text-center text-white px-6 py-12">
       <span class="text-[11px] uppercase tracking-[0.35em] bg-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/25">
         Nos Casamos
@@ -85,16 +78,15 @@
         </p>
       </div>
 
-      <!-- Botón interactivo para bajar suavemente y activar música -->
       <button onclick="iniciarRecorrido()" 
-              class="group inline-flex flex-col items-center gap-2 text-xs uppercase tracking-[0.25em] bg-white/15 hover:bg-white hover:text-charcoal backdrop-blur-md border border-white/30 px-7 py-3.5 rounded-full transition-all duration-300">
+              class="group inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.25em] bg-white/15 hover:bg-white hover:text-charcoal backdrop-blur-md border border-white/30 px-7 py-3.5 rounded-full transition-all duration-300">
         <span>Abrir Invitación</span>
         <span class="text-sm group-hover:translate-y-0.5 transition-transform">↓</span>
       </button>
     </div>
   </section>
 
-  <!-- CONTENEDOR PRINCIPAL QUE SUBE POR ENCIMA DE LA PORTADA -->
+  <!-- CONTENEDOR PRINCIPAL -->
   <main class="relative z-20 bg-cream rounded-t-[2.25rem] -mt-6 shadow-[0_-20px_50px_rgba(0,0,0,0.18)]">
     
     <!-- 2. FRASE Y CUENTA REGRESIVA -->
@@ -106,7 +98,6 @@
         </p>
       </div>
 
-      <!-- Contador -->
       <div class="reveal bg-sand/60 p-7 rounded-3xl border border-sand space-y-5">
         <p class="text-xs uppercase tracking-[0.25em] text-olive">Faltan</p>
         <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
@@ -145,7 +136,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <!-- Ceremonia -->
         <div class="reveal bg-white p-8 rounded-3xl border border-sand text-center space-y-4 shadow-sm hover:shadow-md transition">
           <span class="inline-block text-xs uppercase tracking-[0.2em] text-olive bg-sand/70 px-3.5 py-1 rounded-full">
             16:30 hrs
@@ -164,7 +154,6 @@
           </div>
         </div>
 
-        <!-- Recepción -->
         <div class="reveal bg-white p-8 rounded-3xl border border-sand text-center space-y-4 shadow-sm hover:shadow-md transition">
           <span class="inline-block text-xs uppercase tracking-[0.2em] text-olive bg-sand/70 px-3.5 py-1 rounded-full">
             18:30 hrs
@@ -218,20 +207,47 @@
       </div>
     </section>
 
-    <!-- 5. DRESS CODE Y MESA DE REGALOS -->
+    <!-- 5. DRESS CODE CON ACUARELA Y MESA DE REGALOS -->
     <section id="detalles-extra" class="py-16 px-6 max-w-xl mx-auto space-y-16 text-center">
-      <!-- Dress Code -->
-      <div class="reveal space-y-3">
-        <p class="text-xs uppercase tracking-[0.25em] text-olive">Código de Vestimenta</p>
-        <h2 class="font-serif text-4xl">Etiqueta Formal</h2>
-        <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">
-          Sugerimos telas ligeras y tonos neutros o tierra. Reservamos el color blanco y marfil exclusivamente para la novia.
-        </p>
+      <!-- Dress Code con acuarela -->
+      <div class="reveal relative py-9 px-5 space-y-4 overflow-hidden rounded-3xl bg-white/60 border border-sand">
+        <div aria-hidden="true"
+             class="pointer-events-none absolute -top-6 -left-8 w-44 h-36 bg-olive/20 blur-xl"
+             style="border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; transform: rotate(-14deg);">
+        </div>
+        <div aria-hidden="true"
+             class="pointer-events-none absolute -bottom-6 -right-8 w-44 h-36 bg-[#C9A88C]/25 blur-xl"
+             style="border-radius: 42% 58% 38% 62% / 60% 36% 64% 40%; transform: rotate(18deg);">
+        </div>
+
+        <svg aria-hidden="true" viewBox="0 0 240 28" class="w-44 h-6 mx-auto text-olive/35 relative z-10">
+          <path fill="currentColor"
+                d="M8,16 C45,7 95,22 145,12 C180,5 212,18 232,13 C235,12 236,18 231,19 C205,25 175,13 142,19 C92,28 45,14 10,21 C5,22 4,17 8,16 Z" />
+        </svg>
+
+        <div class="relative z-10 space-y-3">
+          <p class="text-xs uppercase tracking-[0.25em] text-olive">Código de Vestimenta</p>
+          <h2 class="font-serif text-4xl">Etiqueta Formal</h2>
+          <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">
+            Sugerimos telas ligeras y tonos neutros, tierra o verdes suaves. Reservamos el blanco y marfil exclusivamente para la novia.
+          </p>
+
+          <div class="pt-3 flex items-center justify-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#FAF8F5] border border-charcoal/15 shadow-sm" title="Crema / Marfil"></span>
+            <span class="w-6 h-6 rounded-full bg-[#E6DFD3] border border-charcoal/10 shadow-sm" title="Arena"></span>
+            <span class="w-6 h-6 rounded-full bg-[#C9A88C] border border-charcoal/10 shadow-sm" title="Tierra cálida"></span>
+            <span class="w-6 h-6 rounded-full bg-[#5C6450] border border-charcoal/10 shadow-sm" title="Verde oliva"></span>
+            <span class="w-6 h-6 rounded-full bg-[#1F1E1C] border border-charcoal/10 shadow-sm" title="Carbón"></span>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-muted pt-1">
+            Paleta sugerida
+          </p>
+        </div>
       </div>
 
       <hr class="border-sand max-w-xs mx-auto" />
 
-      <!-- Mesa de Regalos Interactivo -->
+      <!-- Mesa de Regalos -->
       <div class="reveal space-y-4">
         <p class="text-xs uppercase tracking-[0.25em] text-olive">Mesa de Regalos</p>
         <h2 class="font-serif text-4xl">Tu presencia es nuestro mejor regalo</h2>
@@ -301,17 +317,135 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="py-8 px-6 text-center text-xs text-muted bg-cream border-t border-sand">
       <p>Diseño digital creado por <strong class="text-charcoal">Clic Creativo</strong></p>
     </footer>
   </main>
 
   <script>
-    const music = document.getElementById("bg-music");
+    // =========================================================================
+    // REPRODUCTOR AMBIENTAL GARANTIZADO (Web Audio API - Sin links externos rotos)
+    // =========================================================================
+    let audioCtx = null;
+    let musicInterval = null;
     let isPlaying = false;
+    let noteIndex = 0;
 
-    // 1. Efecto de atenuación y zoom sutil en la foto al hacer scroll
+    // Progresión suave y romántica en Do Mayor / La menor (frecuencias en Hz)
+    const melodyNotes = [
+      261.63, // C4
+      329.63, // E4
+      392.00, // G4
+      493.88, // B4
+      440.00, // A4
+      329.63, // E4
+      349.23, // F4
+      440.00, // A4
+      392.00, // G4
+      293.66, // D4
+      349.23, // F4
+      392.00  // G4
+    ];
+
+    function playSoftTone(freq) {
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      // Onda seno + armónico suave para sonar cálido tipo campanita/piano suave
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      subOsc.type = "triangle";
+      subOsc.frequency.setValueAtTime(freq / 2, now);
+
+      const subGain = audioCtx.createGain();
+      subGain.gain.setValueAtTime(0.25, now);
+
+      // Envolvente suave (ataque lento y caída larga para evitar clics)
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+
+      osc.connect(gain);
+      subOsc.connect(subGain);
+      subGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + 1.7);
+      subOsc.stop(now + 1.7);
+    }
+
+    function startAmbientMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      if (isPlaying) return;
+      isPlaying = true;
+      updateMusicUI();
+
+      playSoftTone(melodyNotes[noteIndex % melodyNotes.length]);
+      noteIndex++;
+
+      musicInterval = setInterval(() => {
+        if (isPlaying) {
+          playSoftTone(melodyNotes[noteIndex % melodyNotes.length]);
+          noteIndex++;
+        }
+      }, 950);
+    }
+
+    function stopAmbientMusic() {
+      isPlaying = false;
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        stopAmbientMusic();
+      } else {
+        startAmbientMusic();
+      }
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+      const btn = document.getElementById("music-btn");
+
+      if (isPlaying) {
+        icon.textContent = "❚❚";
+        label.textContent = "Pausar";
+        btn.classList.add("bg-olive");
+      } else {
+        icon.textContent = "♫";
+        label.textContent = "Música";
+        btn.classList.remove("bg-olive");
+      }
+    }
+
+    function iniciarRecorrido() {
+      startAmbientMusic();
+      document.getElementById("historia").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // EFECTO DE ATENUACIÓN EN PORTADA AL BAJAR
+    // =========================================================================
     const heroImg = document.getElementById("hero-img");
     const heroOverlay = document.getElementById("hero-overlay");
     const heroContent = document.getElementById("hero-content");
@@ -321,41 +455,16 @@
       const windowHeight = window.innerHeight;
       const progress = Math.min(scrollY / windowHeight, 1);
 
-      // La foto se atenúa (baja opacidad) y hace un zoom muy suave al bajar
       heroImg.style.opacity = 1 - progress * 0.85;
       heroImg.style.transform = `scale(${1 + progress * 0.08})`;
       heroOverlay.style.backgroundColor = `rgba(0, 0, 0, ${0.3 + progress * 0.55})`;
-      
-      // El texto de portada también se desvanece suavemente
       heroContent.style.opacity = 1 - progress * 1.4;
       heroContent.style.transform = `translateY(${scrollY * 0.25}px)`;
     }, { passive: true });
 
-    // 2. Botón "Abrir Invitación": baja suavemente y activa música
-    function iniciarRecorrido() {
-      document.getElementById("historia").scrollIntoView({ behavior: "smooth" });
-      if (!isPlaying) {
-        music.volume = 0.35;
-        music.play().then(() => {
-          isPlaying = true;
-          document.getElementById("music-btn").innerText = "❚❚";
-        }).catch(() => {});
-      }
-    }
-
-    function toggleMusic() {
-      const btn = document.getElementById("music-btn");
-      if (isPlaying) {
-        music.pause();
-        btn.innerText = "♫";
-      } else {
-        music.play();
-        btn.innerText = "❚❚";
-      }
-      isPlaying = !isPlaying;
-    }
-
-    // 3. Animación de aparición suave al bajar (Intersection Observer)
+    // =========================================================================
+    // REVELAR ELEMENTOS AL BAJAR
+    // =========================================================================
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -366,7 +475,9 @@
 
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // 4. Desplegar tarjeta de regalo y copiar CLABE
+    // =========================================================================
+    // MESA DE REGALOS, CUENTA REGRESIVA Y WHATSAPP
+    // =========================================================================
     function toggleBankCard() {
       const card = document.getElementById("bank-card");
       const btn = document.getElementById("toggle-bank-btn");
@@ -385,7 +496,6 @@
       });
     }
 
-    // 5. Cuenta regresiva
     const weddingDate = new Date("October 18, 2027 16:30:00").getTime();
     setInterval(() => {
       const now = new Date().getTime();
@@ -398,7 +508,6 @@
       }
     }, 1000);
 
-    // 6. Confirmación WhatsApp
     document.getElementById("rsvp-form").addEventListener("submit", function(e) {
       e.preventDefault();
       const name = document.getElementById("guest-name").value;
