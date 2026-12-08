@@ -326,59 +326,103 @@
     // =========================================================================
     // REPRODUCTOR AMBIENTAL GARANTIZADO (Web Audio API - Sin links externos rotos)
     // =========================================================================
-    let audioCtx = null;
-    let musicInterval = null;
-    let isPlaying = false;
-    let noteIndex = 0;
+    
 
-    // Progresión suave y romántica en Do Mayor / La menor (frecuencias en Hz)
-    const melodyNotes = [
-      261.63, // C4
-      329.63, // E4
-      392.00, // G4
-      493.88, // B4
-      440.00, // A4
-      329.63, // E4
-      349.23, // F4
-      440.00, // A4
-      392.00, // G4
-      293.66, // D4
-      349.23, // F4
-      392.00  // G4
+    // =========================================================================
+    // REPRODUCTOR ROMÁNTICO DE PIANO SUAVE (Web Audio API)
+    // =========================================================================
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    let stepIndex = 0;
+
+    // Cada nota tiene: [frecuencia en Hz, duración en segundos, esAcordeDeAcompañamiento]
+    // Progresión romántica estilo vals/balada: Fmaj7 -> Dm7 -> Bbmaj7 -> C6
+    const romanticScore = [
+      // Compás 1: Fa Mayor (F - A - C - E)
+      { freq: 174.61, dur: 2.2, pad: true },  // F3
+      { freq: 349.23, dur: 1.1, pad: false }, // F4
+      { freq: 440.00, dur: 1.1, pad: false }, // A4
+
+      // Compás 2: Re menor (D - F - A - C)
+      { freq: 146.83, dur: 2.2, pad: true },  // D3
+      { freq: 523.25, dur: 1.1, pad: false }, // C5
+      { freq: 440.00, dur: 1.1, pad: false }, // A4
+
+      // Compás 3: Si bemol Mayor (Bb - D - F - A)
+      { freq: 233.08, dur: 2.2, pad: true },  // Bb3
+      { freq: 392.00, dur: 0.9, pad: false }, // G4
+      { freq: 440.00, dur: 1.3, pad: false }, // A4
+
+      // Compás 4: Do Mayor / resolución tierna (C - E - G)
+      { freq: 130.81, dur: 2.2, pad: true },  // C3
+      { freq: 329.63, dur: 1.1, pad: false }, // E4
+      { freq: 293.66, dur: 1.1, pad: false }, // D4
+
+      // Repetición con variación dulce al final
+      { freq: 174.61, dur: 2.2, pad: true },  // F3
+      { freq: 349.23, dur: 1.1, pad: false }, // F4
+      { freq: 440.00, dur: 1.1, pad: false }, // A4
+
+      { freq: 146.83, dur: 2.2, pad: true },  // D3
+      { freq: 587.33, dur: 1.1, pad: false }, // D5
+      { freq: 523.25, dur: 1.1, pad: false }, // C5
+
+      { freq: 233.08, dur: 2.2, pad: true },  // Bb3
+      { freq: 440.00, dur: 2.2, pad: false }, // A4
+
+      { freq: 130.81, dur: 2.4, pad: true },  // C3
+      { freq: 349.23, dur: 2.4, pad: false }  // F4 (cierre cálido)
     ];
 
-    function playSoftTone(freq) {
+    function playRomanticNote(note) {
       if (!audioCtx) return;
 
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const subOsc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const masterGain = audioCtx.createGain();
 
-      // Onda seno + armónico suave para sonar cálido tipo campanita/piano suave
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
+      // Filtro pasa-bajos suave para quitar estridencia y dar sensación de piano íntimo
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(note.pad ? 650 : 1400, now);
 
-      subOsc.type = "triangle";
-      subOsc.frequency.setValueAtTime(freq / 2, now);
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
 
-      const subGain = audioCtx.createGain();
-      subGain.gain.setValueAtTime(0.25, now);
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(note.freq, now);
 
-      // Envolvente suave (ataque lento y caída larga para evitar clics)
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.18);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+      // Ligero desafinado (+3 Hz) para dar calidez de cuerda/piano acústico
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(note.freq + 1.5, now);
 
-      osc.connect(gain);
-      subOsc.connect(subGain);
-      subGain.connect(gain);
-      gain.connect(audioCtx.destination);
+      const peakVolume = note.pad ? 0.065 : 0.095;
 
-      osc.start(now);
-      subOsc.start(now);
-      osc.stop(now + 1.7);
-      subOsc.stop(now + 1.7);
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.exponentialRampToValueAtTime(peakVolume, now + (note.pad ? 0.35 : 0.08));
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + note.dur + 0.05);
+      osc2.stop(now + note.dur + 0.05);
+    }
+
+    function scheduleNextRomanticStep() {
+      if (!isPlaying) return;
+
+      const currentNote = romanticScore[stepIndex % romanticScore.length];
+      playRomanticNote(currentNote);
+
+      const delayMs = currentNote.dur * 520;
+      stepIndex++;
+
+      musicTimer = setTimeout(scheduleNextRomanticStep, delayMs);
     }
 
     function startAmbientMusic() {
@@ -393,23 +437,14 @@
       if (isPlaying) return;
       isPlaying = true;
       updateMusicUI();
-
-      playSoftTone(melodyNotes[noteIndex % melodyNotes.length]);
-      noteIndex++;
-
-      musicInterval = setInterval(() => {
-        if (isPlaying) {
-          playSoftTone(melodyNotes[noteIndex % melodyNotes.length]);
-          noteIndex++;
-        }
-      }, 950);
+      scheduleNextRomanticStep();
     }
 
     function stopAmbientMusic() {
       isPlaying = false;
-      if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
+      if (musicTimer) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
       }
       updateMusicUI();
     }
