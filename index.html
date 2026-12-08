@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sofía & Mateo — Nuestra Boda</title>
+  <title>Sofía & Mateo — Invitación Interactiva</title>
   
-  <!-- Tailwind CSS CDN (ideal para prototipado rápido) -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Estilo Editorial -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -32,247 +30,387 @@
       }
     }
   </script>
+
+  <style>
+    /* Transiciones suaves entre tarjetas */
+    .slide-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .slide-panel.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .btn-pulse {
+      animation: pulseSoft 2.8s infinite ease-in-out;
+    }
+  </style>
 </head>
-<body class="bg-cream text-charcoal font-sans antialiased selection:bg-olive selection:text-white">
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-olive selection:text-white">
 
-  <!-- Banner Demo (Opcional para tu portafolio) -->
-  <div class="bg-charcoal text-cream text-xs text-center py-2 px-4 tracking-wider uppercase">
-    Vista Previa Demo · Diseño Editorial Interactivo
-  </div>
-
-  <!-- 1. HERO / PORTADA -->
-  <header class="relative min-h-[92vh] flex flex-col justify-between items-center text-center px-6 py-12 overflow-hidden">
-    <p class="text-xs uppercase tracking-[0.28em] text-muted">Nos casamos</p>
-    
-    <div class="max-w-xl mx-auto my-8 space-y-6">
-      <div class="w-48 h-64 md:w-56 md:h-72 mx-auto overflow-hidden rounded-t-full shadow-sm border border-sand">
-        <img 
-          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" 
-          alt="Sofía y Mateo" 
-          class="w-full h-full object-cover"
-        />
-      </div>
+  <!-- Barra superior de progreso (oculta en la portada inicial) -->
+  <nav id="top-nav" class="hidden sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-sand px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <button onclick="goToSlide(0)" class="font-serif italic text-lg text-charcoal">S & M</button>
       
-      <h1 class="font-serif text-5xl md:text-7xl font-normal tracking-tight text-charcoal">
-        Sofía <span class="italic font-light text-olive">&</span> Mateo
-      </h1>
-      
-      <p class="text-sm md:text-base tracking-[0.2em] uppercase text-muted">
-        18 · Octubre · 2027
-      </p>
-    </div>
-
-    <a href="#detalles" class="inline-flex flex-col items-center gap-2 text-xs uppercase tracking-[0.2em] text-olive hover:opacity-75 transition">
-      <span>Desliza</span>
-      <span class="w-px h-8 bg-olive/50"></span>
-    </a>
-  </header>
-
-  <!-- 2. FRASE Y CUENTA REGRESIVA -->
-  <section id="detalles" class="py-20 px-6 bg-sand/60 border-y border-sand">
-    <div class="max-w-lg mx-auto text-center space-y-10">
-      <p class="font-serif italic text-2xl md:text-3xl leading-relaxed text-charcoal">
-        “Hay encuentros que cambian el rumbo de todo. Queremos celebrar el inicio de nuestra vida juntos con las personas que más queremos.”
-      </p>
-
-      <!-- Contador -->
-      <div class="pt-4">
-        <p class="text-xs uppercase tracking-[0.25em] text-muted mb-6">Faltan</p>
-        <div id="countdown" class="grid grid-cols-4 gap-3 max-w-sm mx-auto">
-          <div class="bg-cream p-4 rounded-xl border border-sand">
-            <span id="days" class="block font-serif text-3xl md:text-4xl text-charcoal">00</span>
-            <span class="text-[11px] uppercase tracking-widest text-muted">Días</span>
-          </div>
-          <div class="bg-cream p-4 rounded-xl border border-sand">
-            <span id="hours" class="block font-serif text-3xl md:text-4xl text-charcoal">00</span>
-            <span class="text-[11px] uppercase tracking-widest text-muted">Horas</span>
-          </div>
-          <div class="bg-cream p-4 rounded-xl border border-sand">
-            <span id="minutes" class="block font-serif text-3xl md:text-4xl text-charcoal">00</span>
-            <span class="text-[11px] uppercase tracking-widest text-muted">Min</span>
-          </div>
-          <div class="bg-cream p-4 rounded-xl border border-sand">
-            <span id="seconds" class="block font-serif text-3xl md:text-4xl text-charcoal">00</span>
-            <span class="text-[11px] uppercase tracking-widest text-muted">Seg</span>
-          </div>
-        </div>
+      <!-- Puntos de progreso interactivos -->
+      <div class="flex items-center gap-1.5" id="progress-dots">
+        <button onclick="goToSlide(1)" class="dot h-1.5 w-6 rounded-full bg-olive transition-all" aria-label="Paso 1"></button>
+        <button onclick="goToSlide(2)" class="dot h-1.5 w-2 rounded-full bg-sand transition-all" aria-label="Paso 2"></button>
+        <button onclick="goToSlide(3)" class="dot h-1.5 w-2 rounded-full bg-sand transition-all" aria-label="Paso 3"></button>
+        <button onclick="goToSlide(4)" class="dot h-1.5 w-2 rounded-full bg-sand transition-all" aria-label="Paso 4"></button>
+        <button onclick="goToSlide(5)" class="dot h-1.5 w-2 rounded-full bg-sand transition-all" aria-label="Paso 5"></button>
       </div>
-    </div>
-  </section>
 
-  <!-- 3. UBICACIONES -->
-  <section class="py-20 px-6 max-w-3xl mx-auto">
-    <div class="text-center mb-14">
-      <p class="text-xs uppercase tracking-[0.25em] text-olive mb-2">Dónde y Cuándo</p>
-      <h2 class="font-serif text-4xl font-normal">Ceremonia & Recepción</h2>
+      <!-- Control de música ambiental -->
+      <button id="music-toggle" onclick="toggleMusic()" title="Música"
+              class="w-8 h-8 rounded-full border border-sand flex items-center justify-center text-xs text-olive hover:bg-sand transition">
+        ♫
+      </button>
     </div>
+  </nav>
 
-    <div class="grid md:grid-cols-2 gap-8">
-      <!-- Ceremonia -->
-      <div class="bg-white p-8 rounded-2xl border border-sand text-center space-y-4 shadow-sm">
-        <span class="inline-block text-xs uppercase tracking-[0.2em] text-olive bg-sand/70 px-3 py-1 rounded-full">
-          16:30 hrs
+  <!-- Audio ambiental libre de derechos (opcional) -->
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_d0c6ff1bdd.mp3?filename=piano-moment-9835.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- CONTENEDOR PRINCIPAL DE TARJETAS -->
+  <main class="flex-1 flex items-center justify-center px-5 py-8">
+    <div class="w-full max-w-md mx-auto">
+
+      <!-- PASO 0: PORTADA / SOBRE INTERACTIVO -->
+      <section id="slide-0" class="slide-panel active flex-col items-center text-center space-y-6 py-4">
+        <span class="text-[11px] uppercase tracking-[0.3em] text-olive bg-sand/70 px-4 py-1.5 rounded-full">
+          Invitación Especial
         </span>
-        <h3 class="font-serif text-2xl">Ceremonia Religiosa</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Parroquia de San Antonio de Padua<br/>
-          Pedro Parga 252, Zona Centro<br/>
-          Aguascalientes, Ags.
+
+        <div class="w-48 h-64 mx-auto overflow-hidden rounded-t-full shadow-md border-4 border-white">
+          <img 
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" 
+            alt="Sofía y Mateo" 
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.25em] text-muted">Nos casamos</p>
+          <h1 class="font-serif text-5xl font-normal tracking-tight text-charcoal">
+            Sofía <span class="italic font-light text-olive">&</span> Mateo
+          </h1>
+          <p class="text-sm tracking-[0.2em] uppercase text-muted pt-1">
+            18 · Octubre · 2027
+          </p>
+        </div>
+
+        <div class="pt-3 w-full">
+          <button onclick="abrirInvitacion()" 
+                  class="btn-pulse w-full py-4 px-8 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.22em] shadow-md hover:bg-olive transition flex items-center justify-center gap-2">
+            <span>Abrir Invitación</span>
+            <span>→</span>
+          </button>
+          <p class="text-[11px] text-muted mt-3">Toca el botón para comenzar</p>
+        </div>
+      </section>
+
+      <!-- PASO 1: BIENVENIDA Y CUENTA REGRESIVA -->
+      <section id="slide-1" class="slide-panel flex-col items-center text-center space-y-7 bg-white p-7 rounded-3xl border border-sand shadow-sm">
+        <p class="text-xs uppercase tracking-[0.25em] text-olive">Nuestra Historia</p>
+        
+        <p class="font-serif italic text-2xl leading-relaxed text-charcoal">
+          “Hay encuentros que cambian el rumbo de todo. Queremos celebrar el inicio de nuestra vida juntos con quienes más queremos.”
         </p>
-        <div class="pt-2">
-          <a href="https://maps.google.com/?q=Templo+de+San+Antonio+Aguascalientes" target="_blank" rel="noopener"
-             class="inline-block w-full py-3 px-5 rounded-full border border-charcoal text-xs uppercase tracking-[0.18em] hover:bg-charcoal hover:text-cream transition">
-            Ver en Google Maps
-          </a>
-        </div>
-      </div>
 
-      <!-- Recepción -->
-      <div class="bg-white p-8 rounded-2xl border border-sand text-center space-y-4 shadow-sm">
-        <span class="inline-block text-xs uppercase tracking-[0.2em] text-olive bg-sand/70 px-3 py-1 rounded-full">
-          18:30 hrs
-        </span>
-        <h3 class="font-serif text-2xl">Recepción & Fiesta</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Hacienda Los Pavorreales<br/>
-          Carr. a Calvillo Km 8.5<br/>
-          Aguascalientes, Ags.
-        </p>
-        <div class="pt-2">
-          <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
-             class="inline-block w-full py-3 px-5 rounded-full border border-charcoal text-xs uppercase tracking-[0.18em] hover:bg-charcoal hover:text-cream transition">
-            Ver en Google Maps
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. ITINERARIO -->
-  <section class="py-16 px-6 bg-sand/40 border-y border-sand">
-    <div class="max-w-md mx-auto">
-      <div class="text-center mb-12">
-        <p class="text-xs uppercase tracking-[0.25em] text-olive mb-2">Momentos</p>
-        <h2 class="font-serif text-4xl font-normal">Itinerario</h2>
-      </div>
-
-      <div class="space-y-6 border-l border-olive/30 ml-4 pl-6">
-        <div class="relative">
-          <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
-          <p class="text-xs uppercase tracking-widest text-olive">16:30 hrs</p>
-          <h4 class="font-serif text-xl">Ceremonia Religiosa</h4>
-        </div>
-        <div class="relative">
-          <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
-          <p class="text-xs uppercase tracking-widest text-olive">18:30 hrs</p>
-          <h4 class="font-serif text-xl">Cóctel de Bienvenida</h4>
-        </div>
-        <div class="relative">
-          <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
-          <p class="text-xs uppercase tracking-widest text-olive">20:00 hrs</p>
-          <h4 class="font-serif text-xl">Cena & Brindis</h4>
-        </div>
-        <div class="relative">
-          <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
-          <p class="text-xs uppercase tracking-widest text-olive">21:30 hrs</p>
-          <h4 class="font-serif text-xl">¡A bailar toda la noche!</h4>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. DRESS CODE Y MESA DE REGALOS -->
-  <section class="py-20 px-6 max-w-2xl mx-auto space-y-16 text-center">
-    <!-- Dress Code -->
-    <div class="space-y-3">
-      <p class="text-xs uppercase tracking-[0.25em] text-olive">Código de Vestimenta</p>
-      <h2 class="font-serif text-3xl md:text-4xl">Etiqueta Formal</h2>
-      <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">
-        Sugerimos telas ligeras y tonos neutros o tierra. Reservamos el color blanco y marfil exclusivamente para la novia.
-      </p>
-    </div>
-
-    <hr class="border-sand max-w-xs mx-auto" />
-
-    <!-- Mesa de Regalos -->
-    <div class="space-y-4">
-      <p class="text-xs uppercase tracking-[0.25em] text-olive">Mesa de Regalos</p>
-      <h2 class="font-serif text-3xl md:text-4xl">Tu presencia es nuestro mejor regalo</h2>
-      <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">
-        Si deseas tener un detalle con nosotros para nuestra luna de miel, te compartimos nuestros datos:
-      </p>
-
-      <div class="bg-white p-6 rounded-2xl border border-sand max-w-sm mx-auto space-y-3 shadow-sm">
-        <p class="text-xs uppercase tracking-widest text-muted">Transferencia Bancaria · BBVA</p>
-        <p class="font-medium text-sm">Sofía Martínez López</p>
-        <p id="clabe-text" class="font-mono text-sm tracking-wider bg-cream py-2 px-3 rounded-lg border border-sand">
-          012180015489234567
-        </p>
-        <button onclick="copiarClabe()" 
-                class="w-full py-2.5 px-4 rounded-full bg-olive text-white text-xs uppercase tracking-[0.18em] hover:opacity-90 transition">
-          Copiar CLABE
-        </button>
-        <p id="copy-feedback" class="text-xs text-olive hidden">¡CLABE copiada al portapapeles!</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CONFIRMACIÓN RSVP (WHATSAPP) -->
-  <section class="py-20 px-6 bg-charcoal text-cream">
-    <div class="max-w-md mx-auto text-center space-y-6">
-      <p class="text-xs uppercase tracking-[0.25em] text-sand/70">Confirmación</p>
-      <h2 class="font-serif text-4xl font-normal">Confirma tu asistencia</h2>
-      <p class="text-sm text-sand/80 leading-relaxed">
-        Por favor confírmanos antes del <strong>20 de septiembre</strong> para reservar tus lugares.
-      </p>
-
-      <form id="rsvp-form" class="space-y-4 text-left pt-2">
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-sand/70 mb-1">Nombre completo</label>
-          <input type="text" id="guest-name" required placeholder="Ej. Mariana Torres"
-                 class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-cream placeholder:text-white/40 text-sm focus:outline-none focus:border-sand" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-sand/70 mb-1">¿Asistirás?</label>
-            <select id="guest-status" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/20 text-cream text-sm focus:outline-none">
-              <option value="Sí, asistiré con gusto">Sí, asistiré</option>
-              <option value="Lamentablemente no podré asistir">No podré ir</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-sand/70 mb-1">Personas</label>
-            <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/20 text-cream text-sm focus:outline-none">
-              <option value="1 adulto">1 persona</option>
-              <option value="2 adultos">2 personas</option>
-              <option value="3 personas">3 personas</option>
-            </select>
+        <div class="w-full pt-2">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-muted mb-4">Cuenta regresiva</p>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="bg-cream p-3 rounded-2xl border border-sand">
+              <span id="days" class="block font-serif text-2xl text-charcoal">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-muted">Días</span>
+            </div>
+            <div class="bg-cream p-3 rounded-2xl border border-sand">
+              <span id="hours" class="block font-serif text-2xl text-charcoal">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-muted">Hrs</span>
+            </div>
+            <div class="bg-cream p-3 rounded-2xl border border-sand">
+              <span id="minutes" class="block font-serif text-2xl text-charcoal">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-muted">Min</span>
+            </div>
+            <div class="bg-cream p-3 rounded-2xl border border-sand">
+              <span id="seconds" class="block font-serif text-2xl text-charcoal">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-muted">Seg</span>
+            </div>
           </div>
         </div>
 
-        <button type="submit"
-                class="w-full mt-2 py-3.5 px-6 rounded-full bg-cream text-charcoal text-xs font-semibold uppercase tracking-[0.2em] hover:bg-sand transition">
-          Confirmar por WhatsApp
-        </button>
-      </form>
-    </div>
-  </section>
+        <div class="w-full pt-2 flex gap-3">
+          <button onclick="goToSlide(0)" class="py-3.5 px-5 rounded-full border border-sand text-xs uppercase tracking-widest text-muted hover:text-charcoal transition">
+            ←
+          </button>
+          <button onclick="goToSlide(2)" class="flex-1 py-3.5 px-6 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.2em] hover:bg-olive transition">
+            Ver Ubicaciones →
+          </button>
+        </div>
+      </section>
 
-  <!-- FOOTER DE TU MARCA -->
-  <footer class="py-8 px-6 text-center text-xs text-muted bg-cream border-t border-sand">
-    <p>Diseño digital creado por <strong class="text-charcoal">Clic Creativo</strong></p>
+      <!-- PASO 2: UBICACIONES -->
+      <section id="slide-2" class="slide-panel flex-col space-y-5 bg-white p-7 rounded-3xl border border-sand shadow-sm">
+        <div class="text-center">
+          <p class="text-xs uppercase tracking-[0.25em] text-olive">Dónde y Cuándo</p>
+          <h2 class="font-serif text-3xl mt-1">Ceremonia & Recepción</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Tarjeta Ceremonia -->
+          <div class="bg-cream p-5 rounded-2xl border border-sand space-y-2 text-center">
+            <span class="text-[11px] uppercase tracking-widest text-olive font-medium">16:30 hrs · Ceremonia</span>
+            <h3 class="font-serif text-xl">Parroquia de San Antonio</h3>
+            <p class="text-xs text-muted">Pedro Parga 252, Zona Centro, Aguascalientes</p>
+            <a href="https://maps.google.com/?q=Templo+de+San+Antonio+Aguascalientes" target="_blank" rel="noopener"
+               class="inline-block mt-1 py-2 px-5 rounded-full border border-charcoal text-[11px] uppercase tracking-widest hover:bg-charcoal hover:text-cream transition">
+              Abrir Mapa ↗
+            </a>
+          </div>
+
+          <!-- Tarjeta Recepción -->
+          <div class="bg-cream p-5 rounded-2xl border border-sand space-y-2 text-center">
+            <span class="text-[11px] uppercase tracking-widest text-olive font-medium">18:30 hrs · Recepción</span>
+            <h3 class="font-serif text-xl">Hacienda Los Pavorreales</h3>
+            <p class="text-xs text-muted">Carr. a Calvillo Km 8.5, Aguascalientes</p>
+            <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
+               class="inline-block mt-1 py-2 px-5 rounded-full border border-charcoal text-[11px] uppercase tracking-widest hover:bg-charcoal hover:text-cream transition">
+              Abrir Mapa ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full pt-2 flex gap-3">
+          <button onclick="goToSlide(1)" class="py-3.5 px-5 rounded-full border border-sand text-xs uppercase tracking-widest text-muted hover:text-charcoal transition">
+            ←
+          </button>
+          <button onclick="goToSlide(3)" class="flex-1 py-3.5 px-6 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.2em] hover:bg-olive transition">
+            Ver Itinerario →
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 3: ITINERARIO -->
+      <section id="slide-3" class="slide-panel flex-col space-y-6 bg-white p-7 rounded-3xl border border-sand shadow-sm">
+        <div class="text-center">
+          <p class="text-xs uppercase tracking-[0.25em] text-olive">Paso a Paso</p>
+          <h2 class="font-serif text-3xl mt-1">Itinerario del Día</h2>
+        </div>
+
+        <div class="space-y-5 border-l border-olive/30 ml-4 pl-6 py-2">
+          <div class="relative">
+            <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
+            <p class="text-xs uppercase tracking-widest text-olive">16:30 hrs</p>
+            <h4 class="font-serif text-xl">Ceremonia Religiosa</h4>
+          </div>
+          <div class="relative">
+            <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
+            <p class="text-xs uppercase tracking-widest text-olive">18:30 hrs</p>
+            <h4 class="font-serif text-xl">Cóctel de Bienvenida</h4>
+          </div>
+          <div class="relative">
+            <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
+            <p class="text-xs uppercase tracking-widest text-olive">20:00 hrs</p>
+            <h4 class="font-serif text-xl">Cena & Brindis</h4>
+          </div>
+          <div class="relative">
+            <span class="w-2.5 h-2.5 rounded-full bg-olive absolute -left-[29px] top-1.5"></span>
+            <p class="text-xs uppercase tracking-widest text-olive">21:30 hrs</p>
+            <h4 class="font-serif text-xl">¡Fiesta toda la noche!</h4>
+          </div>
+        </div>
+
+        <div class="w-full pt-2 flex gap-3">
+          <button onclick="goToSlide(2)" class="py-3.5 px-5 rounded-full border border-sand text-xs uppercase tracking-widest text-muted hover:text-charcoal transition">
+            ←
+          </button>
+          <button onclick="goToSlide(4)" class="flex-1 py-3.5 px-6 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.2em] hover:bg-olive transition">
+            Dress Code & Regalos →
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 4: DRESS CODE Y REGALOS -->
+      <section id="slide-4" class="slide-panel flex-col space-y-6 bg-white p-7 rounded-3xl border border-sand shadow-sm text-center">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.25em] text-olive">Código de Vestimenta</p>
+          <h2 class="font-serif text-3xl">Etiqueta Formal</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Sugerimos tonos tierra o neutros. Reservamos el blanco exclusivamente para la novia.
+          </p>
+        </div>
+
+        <hr class="border-sand" />
+
+        <div class="space-y-3">
+          <p class="text-xs uppercase tracking-[0.25em] text-olive">Mesa de Regalos</p>
+          <p class="text-xs text-muted leading-relaxed">
+            Tu presencia es nuestro mejor regalo. Si deseas tener un detalle para nuestra luna de miel:
+          </p>
+
+          <div class="bg-cream p-4 rounded-2xl border border-sand space-y-2">
+            <p class="text-[11px] uppercase tracking-widest text-muted">BBVA · Sofía Martínez</p>
+            <p id="clabe-text" class="font-mono text-xs tracking-wider bg-white py-2 px-3 rounded-lg border border-sand">
+              012180015489234567
+            </p>
+            <button onclick="copiarClabe()" 
+                    class="w-full py-2.5 px-4 rounded-full bg-olive text-white text-[11px] uppercase tracking-widest hover:opacity-90 transition">
+              Copiar CLABE
+            </button>
+            <p id="copy-feedback" class="text-[11px] text-olive hidden font-medium">¡CLABE copiada!</p>
+          </div>
+        </div>
+
+        <div class="w-full pt-1 flex gap-3">
+          <button onclick="goToSlide(3)" class="py-3.5 px-5 rounded-full border border-sand text-xs uppercase tracking-widest text-muted hover:text-charcoal transition">
+            ←
+          </button>
+          <button onclick="goToSlide(5)" class="flex-1 py-3.5 px-6 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.2em] hover:bg-olive transition">
+            Confirmar Asistencia →
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 5: CONFIRMACIÓN RSVP -->
+      <section id="slide-5" class="slide-panel flex-col space-y-5 bg-charcoal text-cream p-7 rounded-3xl shadow-md">
+        <div class="text-center space-y-1">
+          <p class="text-xs uppercase tracking-[0.25em] text-sand/70">Último Paso</p>
+          <h2 class="font-serif text-3xl font-normal">Confirma tu asistencia</h2>
+          <p class="text-xs text-sand/80">
+            Confírmanos antes del <strong>20 de septiembre</strong>
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-sand/70 mb-1">Nombre completo</label>
+            <input type="text" id="guest-name" required placeholder="Ej. Mariana Torres"
+                   class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-cream placeholder:text-white/40 text-sm focus:outline-none focus:border-sand" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-sand/70 mb-1">¿Asistirás?</label>
+              <select id="guest-status" class="w-full px-3 py-3 rounded-xl bg-charcoal border border-white/20 text-cream text-sm focus:outline-none">
+                <option value="Sí, asistiré con gusto">Sí, asistiré</option>
+                <option value="No podré asistir">No podré ir</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-sand/70 mb-1">Pases</label>
+              <select id="guest-count" class="w-full px-3 py-3 rounded-xl bg-charcoal border border-white/20 text-cream text-sm focus:outline-none">
+                <option value="1 persona">1 persona</option>
+                <option value="2 personas">2 personas</option>
+                <option value="3 personas">3 personas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 flex gap-3">
+            <button type="button" onclick="goToSlide(4)" class="py-3.5 px-5 rounded-full border border-white/20 text-xs uppercase tracking-widest text-sand/80 hover:text-white transition">
+              ←
+            </button>
+            <button type="submit"
+                    class="flex-1 py-3.5 px-5 rounded-full bg-cream text-charcoal text-xs font-semibold uppercase tracking-[0.18em] hover:bg-sand transition">
+              Enviar por WhatsApp
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer discreto -->
+  <footer class="py-4 px-6 text-center text-[11px] text-muted">
+    Diseño interactivo por <strong class="text-charcoal">Clic Creativo</strong>
   </footer>
 
-  <!-- SCRIPTS INTERACTIVOS -->
   <script>
-    // 1. Cuenta regresiva
-    const weddingDate = new Date("October 18, 2027 16:30:00").getTime();
+    let currentSlide = 0;
+    const totalSlides = 6;
+    const music = document.getElementById("bg-music");
+    let isPlaying = false;
 
+    // Función principal para cambiar de tarjeta/paso
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+
+      // Ocultar tarjeta actual
+      document.getElementById(`slide-${currentSlide}`).classList.remove("active");
+      currentSlide = index;
+
+      // Mostrar nueva tarjeta
+      const nextPanel = document.getElementById(`slide-${currentSlide}`);
+      nextPanel.classList.add("active");
+
+      // Mostrar u ocultar barra superior según si estamos en la portada
+      const topNav = document.getElementById("top-nav");
+      if (currentSlide === 0) {
+        topNav.classList.add("hidden");
+      } else {
+        topNav.classList.remove("hidden");
+        updateDots();
+      }
+    }
+
+    // Botón "Abrir Invitación" en la portada
+    function abrirInvitacion() {
+      goToSlide(1);
+      // Intentar reproducir música suavemente al interactuar
+      music.volume = 0.35;
+      music.play().then(() => {
+        isPlaying = true;
+        document.getElementById("music-toggle").innerText = "❚❚";
+      }).catch(() => {
+        // Si el navegador bloquea autoplay, queda listo para dar play manual
+      });
+    }
+
+    // Actualizar indicadores visuales de progreso
+    function updateDots() {
+      const dots = document.querySelectorAll("#progress-dots .dot");
+      dots.forEach((dot, idx) => {
+        const stepNumber = idx + 1;
+        if (stepNumber === currentSlide) {
+          dot.classList.remove("w-2", "bg-sand");
+          dot.classList.add("w-6", "bg-olive");
+        } else {
+          dot.classList.remove("w-6", "bg-olive");
+          dot.classList.add("w-2", "bg-sand");
+        }
+      });
+    }
+
+    // Control de música
+    function toggleMusic() {
+      const btn = document.getElementById("music-toggle");
+      if (isPlaying) {
+        music.pause();
+        btn.innerText = "♫";
+      } else {
+        music.play();
+        btn.innerText = "❚❚";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Cuenta regresiva
+    const weddingDate = new Date("October 18, 2027 16:30:00").getTime();
     setInterval(() => {
       const now = new Date().getTime();
       const distance = weddingDate - now;
-
       if (distance > 0) {
         document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
         document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
@@ -281,25 +419,24 @@
       }
     }, 1000);
 
-    // 2. Copiar CLABE
+    // Copiar CLABE
     function copiarClabe() {
       const clabe = document.getElementById("clabe-text").innerText.trim();
       navigator.clipboard.writeText(clabe).then(() => {
         const feedback = document.getElementById("copy-feedback");
         feedback.classList.remove("hidden");
-        setTimeout(() => feedback.classList.add("hidden"), 3000);
+        setTimeout(() => feedback.classList.add("hidden"), 2500);
       });
     }
 
-    // 3. Envío RSVP a WhatsApp
+    // Enviar RSVP a WhatsApp
     document.getElementById("rsvp-form").addEventListener("submit", function(e) {
       e.preventDefault();
       const name = document.getElementById("guest-name").value;
       const status = document.getElementById("guest-status").value;
       const count = document.getElementById("guest-count").value;
 
-      // Cambia este número por tu WhatsApp de prueba (con código de país, ej. 52449...)
-      const phone = "524490000000"; 
+      const phone = "524498945431"; 
       const message = `¡Hola! Soy *${name}*. Confirmo sobre la boda de Sofía & Mateo:\n• Respuesta: ${status}\n• Lugares: ${count}`;
       
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
